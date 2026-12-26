@@ -74,7 +74,7 @@ const APP_SOURCE = ['filter.html', 'index.html', 'sw.js', 'manifest.webmanifest'
 // minimum; the rest is docs and the test suites.
 const ALLOWED_TOP = new Set([
   'filter.html', 'index.html', 'manifest.webmanifest', 'sw.js', 'icons', 'vendor',
-  'README.md', 'CLAUDE.md', 'CHANGELOG.md', '.gitignore', '.gitattributes', '.git', 'package.json', 'package-lock.json',
+  'README.md', 'CLAUDE.md', 'CHANGELOG.md', '.gitignore', '.gitattributes', '.git', '.github', 'package.json', 'package-lock.json',
   'filter_checks.cjs', 'filter_behave.cjs', 'filter_mutate.sh',
   'reference', 'node_modules', // both gitignored
 ]);
@@ -254,8 +254,9 @@ function runChecks() {
     assert(!extra.length, 'unexpected: ' + extra.join(', '));
     const js = walk('').filter((f) => /\.(m?js|cjs)$/.test(f) && !['sw.js', 'filter_checks.cjs', 'filter_behave.cjs', ...MEDIAPIPE_SCRIPTS, ORT_SCRIPT].includes(f));
     assert(!js.length, 'extra script files: ' + js.join(', '));
-    const sub = walk('').filter((f) => f.includes('/') && !/^(icons|vendor\/fonts|vendor\/mediapipe|vendor\/ort|vendor\/clip)\/[^/]+$/.test(f));
-    assert(!sub.length, 'files outside icons/, vendor/fonts/, vendor/mediapipe/, vendor/ort/, vendor/clip/: ' + sub.join(', '));
+    // .github/ holds only the workflow that tags releases after a merge.
+    const sub = walk('').filter((f) => f.includes('/') && f !== '.github/workflows/tag-releases.yml' && !/^(icons|vendor\/fonts|vendor\/mediapipe|vendor\/ort|vendor\/clip)\/[^/]+$/.test(f));
+    assert(!sub.length, 'files outside icons/, vendor/fonts/, vendor/mediapipe/, vendor/ort/, vendor/clip/, .github/workflows/tag-releases.yml: ' + sub.join(', '));
   });
 
   check('reference/ is gitignored', () => {
