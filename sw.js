@@ -15,7 +15,7 @@
 // in filter.html (filter_checks.cjs fails if they differ). A new version makes
 // the browser install a fresh worker, and the app shows "Update available".
 
-const CACHE_VERSION = '0.6.0';
+const CACHE_VERSION = '0.7.0';
 const CACHE = 'filter-v' + CACHE_VERSION;
 // Must name the @mediapipe/tasks-vision version in the filter.html build notes
 // (filter_checks.cjs enforces it). Change the suffix whenever a file below changes.
@@ -30,10 +30,11 @@ const SHELL = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'icons/apple-touch-180.png',
-  'vendor/fonts/barlow-semi-condensed-latin-400-normal.woff2',
-  'vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2',
-  'vendor/fonts/ibm-plex-mono-latin-400-normal.woff2',
-  'vendor/fonts/ibm-plex-mono-latin-500-normal.woff2',
+  'vendor/fonts/public-sans-latin-400-normal.woff2',
+  'vendor/fonts/public-sans-latin-600-normal.woff2',
+  'vendor/fonts/public-sans-latin-700-normal.woff2',
+  'vendor/fonts/courier-prime-latin-400-normal.woff2',
+  'vendor/fonts/courier-prime-latin-700-normal.woff2',
 ];
 
 // Must name the onnxruntime-web version in the filter.html build notes

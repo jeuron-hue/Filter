@@ -2,6 +2,14 @@
 
 What changed in each version, newest first. Why each change was made, and what Gary's runs on the Pixel showed, is in CLAUDE.md under Phases. Each heading gives the version, the date and time it was released (Singapore time, 24-hour) and the phase.
 
+## v0.7.0, 29/12/26 2252 hrs, F5
+- filter's own look, the sorting room (Gary's brief), in place of retouch's darkroom it had borrowed. Folders are purple pigeonholes with their names on white slips in orange frames; the pictures sit on a plain neutral grey tray so their colours read true; the main button is orange; a purple status strip on top and a purple and orange rail along the bottom bar.
+- Light and dark mode, following the phone's own setting (until now it was dark only).
+- A rubber stamp on the done card (Copied, Moved or Returned, and how many were checked), shown only when the run finished with every file checked.
+- New fonts: Public Sans and Courier Prime (both SIL OFL 1.1, from fontsource), in place of Barlow Semi Condensed and IBM Plex Mono.
+- New icon: a purple tile with pigeonholes and one orange label.
+- No function changed. Tests: the static check holds the new colours in light and dark and checks the tray stays neutral; new behaviour checks for dark mode and the stamp.
+
 ## v0.6.0, 20/11/26 1350 hrs, F5
 - Photos, Videos or Both: a new switch on the setup screen picks what a run sorts. It is remembered on the phone and starts on Both. The count follows it ("Newest videos to sort"), and a folder with none of the kind chosen says so.
 - By example, the switch combines with what your example folders have: videos only, with no example videos, has nothing to take, and the setup screen says why.
