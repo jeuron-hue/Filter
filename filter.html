@@ -28,16 +28,17 @@ overwrites anything, and never writes to filter-examples/. Each run writes a log
 to filter-logs/ in the picked folder, saved as the run goes; Undo takes the last
 run back the same safe way.
 
-APP_VERSION 0.6.0 (sw.js CACHE_VERSION must match; filter_checks.cjs enforces it)
+APP_VERSION 0.7.0 (sw.js CACHE_VERSION must match; filter_checks.cjs enforces it)
 
 Build notes: vendored files and their pinned versions. Never upgrade one silently;
 change the version here in the same commit as the file.
-  vendor/fonts/barlow-semi-condensed-latin-400-normal.woff2  @fontsource/barlow-semi-condensed 5.3.0 (font v16), SIL OFL 1.1, copied from retouch
-  vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2  @fontsource/barlow-semi-condensed 5.3.0 (font v16), SIL OFL 1.1, copied from retouch
-  vendor/fonts/ibm-plex-mono-latin-400-normal.woff2    @fontsource/ibm-plex-mono 5.3.0 (font v20), SIL OFL 1.1, copied from retouch
-  vendor/fonts/ibm-plex-mono-latin-500-normal.woff2    @fontsource/ibm-plex-mono 5.3.0 (font v20), SIL OFL 1.1, copied from retouch
-  vendor/fonts/OFL-barlow-semi-condensed.txt           licence text from @fontsource/barlow-semi-condensed 5.3.0
-  vendor/fonts/OFL-ibm-plex-mono.txt                   licence text from @fontsource/ibm-plex-mono 5.3.0
+  vendor/fonts/public-sans-latin-400-normal.woff2     @fontsource/public-sans 6.0.1 (npm, 29/12/26), SIL OFL 1.1, sha256 4169c8b45a86597194b515c9861273a478d9c408c441710e41b65dfb67475657
+  vendor/fonts/public-sans-latin-600-normal.woff2     @fontsource/public-sans 6.0.1, SIL OFL 1.1, sha256 a56702cd44cc52ccc2e311f76bc4c3dc5ae9c6bda598026c1b400fff68bd0e2c
+  vendor/fonts/public-sans-latin-700-normal.woff2     @fontsource/public-sans 6.0.1, SIL OFL 1.1, sha256 326914e79d8a8dff8af0d4877d1dd27f3c3a5d857295262e8fd41e901d25a430
+  vendor/fonts/courier-prime-latin-400-normal.woff2   @fontsource/courier-prime 6.0.0 (npm, 29/12/26), SIL OFL 1.1, sha256 20e6b5f1626f0099643d712d1fdfd3ed90a32a6b81e2f1156cf2ffde18fe73d3
+  vendor/fonts/courier-prime-latin-700-normal.woff2   @fontsource/courier-prime 6.0.0, SIL OFL 1.1, sha256 bae76a3221d10ab408fd11a54bd397c47fc509a628c63d70b2fca8be2d11f43d
+  vendor/fonts/OFL-public-sans.txt                    licence text from @fontsource/public-sans 6.0.1
+  vendor/fonts/OFL-courier-prime.txt                  licence text from @fontsource/courier-prime 6.0.0
   vendor/mediapipe/vision_bundle.js            @mediapipe/tasks-vision 0.10.35 (27/04/26), vision_bundle.mjs, Apache-2.0, copied from retouch, sha256 55d7ab624fbb70dcc5adc4ae6d7ea9cfcb569139d3dbfbf2b1deafcb966bc0fe
   vendor/mediapipe/vision_wasm_internal.js     @mediapipe/tasks-vision 0.10.35, wasm/, Apache-2.0, copied from retouch, sha256 e7fd9858e8e8f221d9b96eddc11f8e077f263e0b7bbd79d3cbe882b134274f8c
   vendor/mediapipe/vision_wasm_internal.wasm   @mediapipe/tasks-vision 0.10.35, wasm/, Apache-2.0, copied from retouch, sha256 6a5c64584c2ab61c763b6e204afbdbc7ce1caf7f5216187322bca8df94f646bc
@@ -144,156 +145,176 @@ How the file is laid out:
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141312">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#4B1D8F">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-180.png">
 <title>filter</title>
 <style>
-@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/barlow-semi-condensed-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/public-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;src:url(vendor/fonts/public-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/public-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/courier-prime-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-style:normal;font-weight:700;font-display:swap;src:url(vendor/fonts/courier-prime-latin-700-normal.woff2) format("woff2")}
 
-/* Darkroom tokens, the same values as retouch. Dark only: the pictures are the brightest thing on screen. */
+/* Sorting room tokens (Gary, 29/12/26: brief "Sorting room", purple and orange).
+   Folders are purple pigeonholes with orange label frames; the pictures always sit
+   on a true neutral grey tray so their colours read true. Light by day, dark at
+   night: it follows the phone's own setting. */
 :root{
-  color-scheme:dark;
-  --stage:#0B0B0B;        /* surround */
-  --chrome:#141312;       /* bars and cards */
-  --raised:#1D1B19;       /* buttons, tiles */
-  --raised-2:#2E2B27;     /* pressed */
-  --line:#2C2925; --line-strong:#3A3631;
-  --ink:#EEE8DE; --ink-2:#D9D2C6; --muted:#A59E92; --faint:#8A8377;
-  --amber:#F2A33A;        /* the safelight: the one accent */
-  --amber-deep:#2A1F10; --on-amber:#1B1205;
-  --pass:#7DBE8A; --watch:#E0A84A; --fail:#E57360;
-  --font-ui:"Barlow Semi Condensed",system-ui,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light dark;
+  --floor:#F2F2F4;        /* ground */
+  --card:#FFFFFF;         /* cards, buttons, inputs, bars */
+  --raised:#ECEAF1; --raised-2:#DCD8E5;
+  --line:#D9D6E0; --line-strong:#B9B3C8;
+  --ink:#1E1630; --ink-2:#3A3448; --muted:#5E5872; --faint:#6B6580;
+  --purple:#4B1D8F;       /* the top strip and the pigeonhole shelving */
+  --purple-2:#5E2CA5; --hole:#2A0F55; --on-purple:#FFFFFF; --on-purple-2:#E4DCF3; --busy:#FFC27A;
+  --orange:#F26B1D;       /* the one main button and the label frames */
+  --orange-edge:#B84A0C; --on-orange:#1E1630; --orange-ink:#C2500F; --orange-soft:#FDE6D8;
+  --slip:#FFFFFF; --slip-ink:#1E1630;
+  --tray:#D6D6D6;         /* true neutral: no tint behind the pictures */
+  --stamp:#1F7A4A;        /* only for "checked and safe" */
+  --pass:#2E7D4F; --watch:#9A5B00; --fail:#B23A3A;
+  --font-ui:"Public Sans",system-ui,sans-serif;
+  --font-mono:"Courier Prime",ui-monospace,monospace;
   --tap:44px;
 }
+@media (prefers-color-scheme:dark){:root{
+  --floor:#16141B; --card:#221E2B; --raised:#2A2534; --raised-2:#363044;
+  --line:#3A3546; --line-strong:#4A4458;
+  --ink:#ECE8F4; --ink-2:#D6D2DE; --muted:#A8A1B8; --faint:#9690A8;
+  --orange-ink:#FF8A47; --orange-soft:#3A2418;
+  --slip:#F2EFF7; --tray:#3A3A3A; --stamp:#5FCB8C;
+  --pass:#7DBE8A; --watch:#E0A84A; --fail:#E57360;
+}}
 
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--stage);color:var(--ink)}
-body{font:15px/20px var(--font-ui);min-height:100dvh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
-.edge{font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-size:11px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+html,body{margin:0;background:var(--floor);color:var(--ink)}
+body{font:15px/21px var(--font-ui);min-height:100dvh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+.edge{font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
 [hidden]{display:none !important}
-:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 
 /* Buttons. Every tap target is at least 44 px in both directions. */
 button{font:inherit;color:inherit;cursor:pointer;min-height:var(--tap);min-width:var(--tap);touch-action:manipulation}
-button:disabled{cursor:default;opacity:.35}
-.btn{border:1px solid var(--line-strong);background:transparent;color:var(--ink);border-radius:4px;padding:0 16px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.btn-primary{background:var(--amber);border-color:var(--amber);color:var(--on-amber)}
-.btn-big{min-height:56px;font-size:15px;letter-spacing:.16em}
+button:disabled{cursor:default;opacity:.4}
+.btn{border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:4px;padding:0 16px;font-size:15px;font-weight:600}
+.btn-primary{background:var(--orange);border-color:var(--orange-edge);color:var(--on-orange);font-weight:700;box-shadow:0 2px 0 var(--orange-edge)}
+.btn-big{min-height:56px;font-size:17px}
 
-/* Status strip: thin, at the top. */
-.strip{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:34px;padding:4px 16px;padding-top:max(4px,env(safe-area-inset-top));background:var(--chrome);border-bottom:1px solid var(--line)}
-.strip .status{margin-left:auto;text-align:right;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.strip .status.busy{color:var(--amber)}
+/* Status strip: thin, purple, at the top, with an orange line under it. */
+.strip{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:36px;padding:4px 16px;padding-top:max(4px,env(safe-area-inset-top));background:var(--purple);border-bottom:3px solid var(--orange)}
+.strip .edge{color:var(--on-purple)}
+.strip .status{margin-left:auto;text-align:right;color:var(--on-purple-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip .status.busy{color:var(--busy)}
 
 main{flex:1;display:flex;flex-direction:column}
-.screen{flex:1;display:none;flex-direction:column;gap:12px;padding:16px 12px 24px}
+.screen{flex:1;display:none;flex-direction:column;gap:14px;padding:16px 14px 24px}
 body[data-screen="start"] .screen[data-screen="start"],body[data-screen="setup"] .screen[data-screen="setup"],
 body[data-screen="run"] .screen[data-screen="run"],body[data-screen="review"] .screen[data-screen="review"],
 body[data-screen="copy"] .screen[data-screen="copy"],body[data-screen="done"] .screen[data-screen="done"]{display:flex}
 
-/* Start: frame marks, one amber button. */
-.screen[data-screen="start"]{justify-content:center;align-items:center;gap:28px;padding:24px 32px}
-.marks{position:relative;width:248px;max-width:100%;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;max-height:44dvh}
-.marks i{position:absolute;width:26px;height:26px;border:0 solid var(--ink)}
-.marks i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px}
-.marks i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
-.marks i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
-.marks i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
-.marks h1{margin:0;font-size:44px;line-height:48px;font-weight:600;letter-spacing:.01em}
-.marks p{margin:0;max-width:190px;text-align:center;color:var(--muted)}
+/* Start: a wall of empty pigeonholes, the name, one orange button. */
+.screen[data-screen="start"]{justify-content:center;align-items:center;gap:24px;padding:24px 28px}
+.marks{width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;background:var(--purple);border-radius:3px}
+.wall i{display:block;height:min(58px,7dvh);background:var(--hole);border:5px solid var(--purple-2);border-radius:2px;box-shadow:inset 0 8px 12px rgba(0,0,0,.45)}
+.marks h1{margin:8px 0 0;font-size:34px;line-height:40px;font-weight:700}
+.marks p{margin:0;color:var(--ink)}
 .actions-col{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
-.note{margin:0;font-size:13px;line-height:18px;color:var(--ink-2);background:var(--amber-deep);border-radius:4px;padding:8px 12px}
+.note{margin:0;font-size:14px;line-height:20px;color:var(--ink);background:var(--orange-soft);border-radius:4px;padding:8px 12px}
 .note:empty{display:none}
 
-/* Cards and figure rows. */
-.card{background:var(--chrome);border:1px solid var(--line);border-radius:6px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
-.card-head{display:flex;align-items:baseline;gap:10px}
-.card-head h2{flex:1;margin:0;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+/* Cards: a docket on the counter. */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:0 2px 0 var(--line);padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.card-head{display:flex;flex-direction:column;gap:2px}
+.card-head h2{margin:0;font-size:22px;line-height:28px;font-weight:700;overflow-wrap:anywhere}
 .cap{margin:0;font-size:13px;line-height:18px;color:var(--muted)}
 .rows{display:flex;flex-direction:column}
 .rows:empty{display:none}
-.r{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}
-.r .k{flex:0 0 112px;font-size:10.5px;line-height:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.r .v{flex:1;min-width:0;font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:17px;color:var(--ink);overflow-wrap:anywhere}
+.r{display:flex;gap:12px;padding:7px 0;border-top:1px dashed var(--line-strong)}
+.r .k{flex:0 0 112px;font:700 11px/17px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.r .v{flex:1;min-width:0;font-family:var(--font-mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums;font-size:13.5px;line-height:17px;color:var(--ink);overflow-wrap:anywhere}
 .r .v.pass{color:var(--pass)} .r .v.watch{color:var(--watch)} .r .v.fail{color:var(--fail)}
 .field{display:flex;align-items:center;gap:12px;min-height:var(--tap)}
-.field label{flex:1;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-/* Two-way switch: by description or by example. The chosen half lights amber. */
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-strong);border-radius:4px;overflow:hidden}
-.seg button{min-height:var(--tap);border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.field label{flex:1;font-size:15px;line-height:20px;color:var(--ink)}
+/* Switches: the chosen part is a white label slip in an orange frame. */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:var(--card);border:1px solid var(--line-strong);border-radius:4px}
+.seg button{min-height:var(--tap);border:0;border-radius:3px;background:transparent;color:var(--muted);font-size:15px;font-weight:600}
 .seg.seg3{grid-template-columns:1fr 1fr 1fr}
-.seg button+button{border-left:1px solid var(--line-strong)}
-.seg button[aria-checked="true"]{background:var(--amber-deep);color:var(--amber)}
-.check{display:flex;align-items:center;gap:12px;min-height:var(--tap);font-size:13px;line-height:18px;color:var(--ink-2)}
-.check input{width:24px;height:24px;margin:10px;flex:0 0 auto;accent-color:var(--amber)}
-/* Typed folders (F5): a box to type a name, and the names as chips. */
+.seg button[aria-checked="true"]{background:var(--slip);color:var(--slip-ink);box-shadow:inset 0 0 0 2px var(--orange)}
+.check{display:flex;align-items:center;gap:12px;min-height:var(--tap);font-size:14px;line-height:20px;color:var(--ink-2)}
+.check input{width:24px;height:24px;margin:10px;flex:0 0 auto;accent-color:var(--orange)}
+/* Typed folders (F5): a box to type a name, and the names as label slips. */
 .typed{display:flex;flex-direction:column;gap:8px}
 .typed-add{display:flex;gap:8px}
-input[type=text]{flex:1;min-width:0;height:var(--tap);border:1px solid var(--line-strong);border-radius:4px;background:var(--stage);color:var(--ink);padding:0 10px;font:14px var(--font-mono)}
+input[type=text]{flex:1;min-width:0;height:var(--tap);border:1px solid var(--line-strong);border-radius:4px;background:var(--card);color:var(--ink);padding:0 12px;font:15px var(--font-ui)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:flex;align-items:center;border:1px solid var(--line-strong);border-radius:4px;background:var(--raised)}
-.chip button{border:0;background:transparent;padding:0 12px;font:13px var(--font-mono);color:var(--ink)}
-.chip button.x{color:var(--muted);border-left:1px solid var(--line-strong);font-size:16px}
-input[type=number]{width:112px;height:var(--tap);border:1px solid var(--line-strong);border-radius:4px;background:var(--stage);color:var(--ink);padding:0 10px;font:14px var(--font-mono);text-align:right}
+.chip{display:flex;align-items:center;border:2px solid var(--orange);border-radius:2px;background:var(--slip)}
+.chip button{border:0;background:transparent;padding:0 10px;font:700 13px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slip-ink)}
+.chip button.x{color:#5E5872;font:700 18px var(--font-ui);text-transform:none}
+input[type=number]{width:112px;height:var(--tap);border:1px solid var(--line-strong);border-radius:4px;background:var(--card);color:var(--orange-ink);padding:0 10px;font:700 18px var(--font-mono);text-align:right}
 
-/* Progress: a big count and a hairline bar. */
-.count{font-family:var(--font-mono);font-size:40px;line-height:48px;font-weight:500;color:var(--ink);text-align:center;margin:12px 0 0}
-.bar-track{height:4px;background:var(--line-strong);border-radius:2px;overflow:hidden}
-.bar-fill{height:100%;width:0;background:var(--amber);transition:width .2s}
-.awake-cap{text-align:center;color:var(--faint)}
+/* Progress: a big count and a bar. */
+.count{font-family:var(--font-mono);font-size:44px;line-height:52px;font-weight:700;color:var(--ink);text-align:center;margin:12px 0 0}
+.bar-track{height:10px;background:var(--card);border:1px solid var(--line-strong);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:var(--orange);transition:width .2s}
+.awake-cap{text-align:center;color:var(--muted)}
 .tally{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;text-align:center}
 
-/* Review: a grid per proposed folder. */
-.group{display:flex;flex-direction:column;gap:8px}
-.group-head{display:flex;align-items:baseline;gap:10px;padding:4px 2px 0}
-.group-head .note-stay{color:var(--faint)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.ph{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:2px;overflow:hidden;background:var(--raised);min-width:0;min-height:0}
+/* Review: each folder is a pigeonhole: a purple band with an orange-framed
+   label slip, over a neutral grey tray of pictures. */
+.group{display:flex;flex-direction:column}
+.group-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:6px 8px;background:var(--purple);border-radius:3px 3px 0 0}
+.group-head .edge:first-child{background:var(--slip);color:var(--slip-ink);border:3px solid var(--orange);border-radius:2px;padding:1px 8px}
+.group-head .note-stay{color:var(--on-purple-2)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;background:var(--tray);border:1px solid var(--line);border-top:0}
+.ph{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:1px;overflow:hidden;background:var(--raised);min-width:0;min-height:0}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph.changed{outline:2px solid var(--amber);outline-offset:-2px}
+.ph.changed{outline:3px solid var(--orange);outline-offset:-3px}
 /* A long press must not open the browser's own image menu or start a drag. */
 .ph{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ph img{pointer-events:none}
-/* Picked, while picking several: a thicker amber frame and a tick. */
-.ph.picked{outline:3px solid var(--amber);outline-offset:-3px}
+/* Picked, while picking several: a thick orange frame and a tick. */
+.ph.picked{outline:4px solid var(--orange);outline-offset:-4px}
 .ph.picked img{opacity:.72}
-.ph.picked::after{content:"\2713";position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--on-amber);font:600 14px/22px var(--font-ui);text-align:center}
-.ph .bad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:10px var(--font-mono);color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
-/* A video in the grid: its length on a film-edge tag in the corner. */
-.ph .vid{position:absolute;left:3px;bottom:3px;padding:0 4px;border-radius:2px;background:rgba(11,11,11,.72);font:10px/16px var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--amber)}
+.ph.picked::after{content:"\2713";position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:var(--on-orange);font:700 14px/22px var(--font-ui);text-align:center}
+.ph .bad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:11px var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+/* A video in the grid: its length on a small dark tag in the corner. */
+.ph .vid{position:absolute;left:3px;bottom:3px;padding:0 4px;border-radius:2px;background:rgba(0,0,0,.75);font:700 11px/16px var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:#FFFFFF}
+
+/* The rubber stamp on the done docket: only once every copy was read back and matched. */
+.stamp{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:center;border:3px double var(--stamp);border-radius:6px;padding:4px 10px;color:var(--stamp);font:700 15px/18px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-7deg);opacity:.92;pointer-events:none}
+.stamp small{font-size:11px;line-height:14px;letter-spacing:.06em}
+.card:has(.stamp:not([hidden])) .card-head{padding-right:132px}
 
 #done-details summary,#review-details summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
-#review-details-text,#details-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/17px var(--font-mono);color:var(--ink-2);user-select:text}
+#review-details-text,#details-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/18px var(--font-mono);color:var(--ink-2);user-select:text}
 
-/* Bottom bar: sprockets along the film edge, the one amber action. */
-.bar{position:sticky;bottom:0;z-index:5;background:var(--chrome);border-top:1px solid var(--line);padding:0 12px max(10px,env(safe-area-inset-bottom))}
-.sprockets{height:12px;margin:0 -2px;background-image:repeating-linear-gradient(90deg,transparent 0 7px,var(--stage) 7px 16px);background-size:100% 5px;background-position:center;background-repeat:no-repeat}
-.bar-row{display:flex;align-items:center;gap:8px;min-height:48px}
+/* Bottom bar: a purple and orange rail, the one orange action. */
+.bar{position:sticky;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:0 12px max(10px,env(safe-area-inset-bottom))}
+.rail{height:8px;margin:0 -12px;background:linear-gradient(var(--purple) 0 50%,var(--orange) 50%)}
+.bar-row{display:flex;align-items:center;gap:8px;min-height:56px}
 .bar-row .edge{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar-row .btn{min-height:48px}
 
 /* Sheet: send one photo or video to another folder. */
-.veil{position:fixed;inset:0;z-index:7;background:rgba(11,11,11,.72)}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--chrome);border-top:1px solid var(--line);border-radius:10px 10px 0 0;padding:12px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;max-height:86dvh;overflow-y:auto}
+.veil{position:fixed;inset:0;z-index:7;background:rgba(20,12,35,.6)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:3px solid var(--purple);border-radius:10px 10px 0 0;padding:12px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;max-height:86dvh;overflow-y:auto}
 .sheet-photo{display:flex;gap:12px;align-items:center}
-.sheet-photo img{width:96px;height:96px;object-fit:cover;border-radius:2px;background:var(--raised);flex:0 0 auto}
+.sheet-photo img{width:96px;height:96px;object-fit:cover;border-radius:1px;background:var(--tray);padding:4px;flex:0 0 auto}
 .sheet-photo .meta{min-width:0;display:flex;flex-direction:column;gap:4px}
-.sheet-photo .name{font:12px/16px var(--font-mono);color:var(--ink-2);overflow-wrap:anywhere}
-.sheet-photo .why{font-size:13px;line-height:18px;color:var(--muted)}
+.sheet-photo .name{font:13px/17px var(--font-mono);color:var(--ink-2);overflow-wrap:anywhere}
+.sheet-photo .why{font-size:14px;line-height:19px;color:var(--muted)}
 .targets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.targets button{min-height:48px;border:1px solid var(--line);background:var(--raised);color:var(--ink-2);border-radius:4px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.targets button[aria-pressed="true"]{border-color:var(--amber);color:var(--amber);background:var(--amber-deep)}
+.targets button{min-height:48px;border:2px solid var(--line-strong);background:var(--slip);color:var(--slip-ink);border-radius:2px;font:700 13px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.targets button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft);color:var(--ink)}
 
 #video-stage{position:fixed;left:0;top:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
 #video-stage video{width:2px;height:2px}
-.notice{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;background:var(--chrome);border:1px solid var(--line-strong);border-radius:4px;padding:0 0 0 12px;font-size:14px;line-height:19px;color:var(--ink-2)}
+.notice{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;box-shadow:0 2px 0 var(--line);padding:0 0 0 12px;font-size:14px;line-height:19px;color:var(--ink)}
 .notice .text{flex:1;padding:10px 0}
 .notice .btn-primary{min-height:36px;margin:4px 0}
 .notice .close{border:0;background:transparent;color:var(--muted);font-size:22px}
@@ -310,8 +331,7 @@ input[type=number]{width:112px;height:var(--tap);border:1px solid var(--line-str
   <!-- Start: pick a folder, or allow access to the one picked before. -->
   <section class="screen" data-screen="start">
     <div class="marks">
-      <i></i><i></i><i></i><i></i>
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h44L37 34v14l-10 6V34z" fill="none" stroke="#F2A33A" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 14h44L44 24H20z" fill="#F2A33A"/></svg>
+      <div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <h1>filter</h1>
       <p>Sorts photos and videos into folders by what is in them. Nothing leaves this phone.</p>
     </div>
@@ -398,6 +418,7 @@ input[type=number]{width:112px;height:var(--tap);border:1px solid var(--line-str
   <section class="screen" data-screen="done">
     <div class="card">
       <div class="card-head"><span class="edge" id="done-edge">Run</span><h2 id="done-title">Done</h2></div>
+      <p class="stamp" id="done-stamp" hidden><span id="done-stamp-word"></span><small id="done-stamp-line"></small></p>
       <p class="note" id="done-note"></p>
       <div class="rows" id="done-rows"></div>
     </div>
@@ -412,7 +433,7 @@ input[type=number]{width:112px;height:var(--tap);border:1px solid var(--line-str
 </main>
 
 <footer class="bar">
-  <div class="sprockets" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true"></div>
   <div class="bar-row">
     <span class="edge" id="bar-edge"></span>
     <button class="btn" id="btn-restart" hidden>Start over</button>
@@ -445,7 +466,7 @@ input[type=number]{width:112px;height:var(--tap);border:1px solid var(--line-str
    a. Settings and the recognition rules
    ============================================================ */
 
-const APP_VERSION = '0.6.0';
+const APP_VERSION = '0.7.0';
 
 // The folders filter knows, in the order they are shown. Photos and videos in
 // "other" stay where they are: nothing is copied for them.
@@ -2765,12 +2786,21 @@ async function runUndo(file) {
 // "1.1 s per photo, 4.0 s per video", for the kinds the run had.
 const paceText = (r) => [r.photos ? fmtS(r.perPhotoMs) + ' per photo' : null, r.videos ? fmtS(r.perVideoMs) + ' per video' : null].filter(Boolean).join(', ') || 'nothing recognised';
 
+// The rubber stamp on the done docket: shown only when the run finished and every
+// file it handled was checked byte for byte (a stopped run gets no stamp).
+function setStamp(word, line) {
+  $('#done-stamp').hidden = !word;
+  $('#done-stamp-word').textContent = word || '';
+  $('#done-stamp-line').textContent = line || '';
+}
+
 // The done screen after a copy or a move: what was done, the grids of what went
 // where, and Undo this run.
 function showDone(out, logName, logError, ms, total, file) {
   const f = out.failed, move = out.move, r = state.lastRun;
   $('#done-title').textContent = f ? 'Stopped' : out.stopped ? 'Stopped by you' : 'Done';
   $('#done-edge').textContent = fmtDate(Date.now()) + ' ▸ ' + fmtTime(Date.now());
+  setStamp(!f && !out.stopped && out.done ? (move ? 'Moved' : 'Copied') : '', 'checked ' + out.done);
   $('#done-note').textContent = !f ? (out.stopped ? 'Stopped after ' + plural(out.done + out.skipped, 'file') + '. The rest are where they were.' : '')
     : f.step === 'check gone' ? 'Stopped: ' + f.name + ' is ' + f.reason + '. Its copy was checked byte for byte first, so nothing is lost; both are kept.'
     : f.step === 'delete original' ? 'Stopped at ' + f.name + ' (delete original): ' + f.reason + '. Its copy was checked byte for byte first and is kept; the original may still be there too.'
@@ -2802,6 +2832,7 @@ function showUndone(out, logName, logError, ms, total, file) {
   const f = out.failed;
   $('#done-title').textContent = f ? 'Stopped' : out.stopped ? 'Stopped by you' : 'Undone';
   $('#done-edge').textContent = fmtDate(Date.now()) + ' ▸ ' + fmtTime(Date.now());
+  setStamp(!f && !out.stopped && out.back + out.dropped ? 'Returned' : '', 'checked ' + (out.back + out.dropped));
   $('#done-note').textContent = f ? 'Stopped at ' + f.name + ' (' + f.step + '): ' + f.reason + '. Nothing is lost: a file is only deleted once its copy is checked byte for byte. Undo the last run again to carry on.'
     : out.stopped ? 'Stopped. Undo the last run again to carry on from here.' : '';
   rows($('#done-rows'), [

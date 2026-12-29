@@ -569,13 +569,19 @@ function runChecks() {
     assert(m.icons.some((i) => i.sizes === '512x512') && m.icons.some((i) => i.sizes === '192x192'), 'need 192 and 512 icons');
   });
 
-  check('darkroom tokens match the brief', () => {
+  check('sorting room tokens match the brief, light and dark', () => {
     const html = read('filter.html');
-    const want = { stage: '#0B0B0B', chrome: '#141312', raised: '#1D1B19', 'raised-2': '#2E2B27', line: '#2C2925', 'line-strong': '#3A3631',
-      ink: '#EEE8DE', muted: '#A59E92', faint: '#8A8377', amber: '#F2A33A', 'on-amber': '#1B1205', pass: '#7DBE8A', watch: '#E0A84A', fail: '#E57360' };
-    const bad = Object.entries(want).filter(([k, v]) => !new RegExp('--' + k + ':' + v + '\\b', 'i').test(html)).map(([k, v]) => '--' + k + ' ' + v);
+    const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+    const darkAt = css.indexOf('@media (prefers-color-scheme:dark)');
+    assert(darkAt > 0, 'no dark mode: the look follows the phone setting');
+    const light = css.slice(0, darkAt), dark = css.slice(darkAt);
+    const has = (part, want) => Object.entries(want).filter(([k, v]) => !new RegExp('--' + k + ':' + v + '\\b', 'i').test(part)).map(([k, v]) => '--' + k + ' ' + v);
+    const bad = has(light, { floor: '#F2F2F4', card: '#FFFFFF', ink: '#1E1630', muted: '#5E5872', purple: '#4B1D8F', orange: '#F26B1D',
+      'on-orange': '#1E1630', 'orange-ink': '#C2500F', slip: '#FFFFFF', tray: '#D6D6D6', stamp: '#1F7A4A' })
+      .concat(has(dark, { floor: '#16141B', card: '#221E2B', ink: '#ECE8F4', muted: '#A8A1B8', 'orange-ink': '#FF8A47', tray: '#3A3A3A', stamp: '#5FCB8C' }));
     assert(!bad.length, 'missing or changed: ' + bad.join(', '));
-    assert(!/prefers-color-scheme:\s*light/.test(html), 'dark only: no light theme');
+    // The tray behind the pictures is a true neutral grey in both: no tint on their colours.
+    for (const t of [light, dark].map((p) => (p.match(/--tray:#([0-9A-F]{6})/i) || [])[1])) assert(t && t.slice(0, 2) === t.slice(2, 4) && t.slice(2, 4) === t.slice(4, 6), 'tray not neutral: ' + t);
   });
 
   check('every committed image carries no metadata', () => {

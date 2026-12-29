@@ -406,8 +406,8 @@ function pageFixtures() {
 // stored folder handle is read back from IndexedDB (seen with Playwright 1.63,
 // 29/10/26); a normal profile, like the one on the phone, does not. Tests that
 // reopen the app after picking a folder need it.
-async function newApp({ sw = false, persistent = false, models = 'stand-in', clipboard = false } = {}) {
-  const opts = { viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: sw ? 'allow' : 'block' };
+async function newApp({ sw = false, persistent = false, models = 'stand-in', clipboard = false, colorScheme = 'light' } = {}) {
+  const opts = { viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: sw ? 'allow' : 'block', colorScheme };
   let ctx;
   if (persistent) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'filter-profile-'));
@@ -1343,7 +1343,7 @@ test('dropCopy: a copy is deleted only when byte-identical to its original; one 
 
 /* ---------- App ---------- */
 
-test('start: clean darkroom page, one amber button, nothing to tap under 44 px', async () => {
+test('start: sorting room page, one orange button, nothing to tap under 44 px', async () => {
   const { ctx, page } = await newApp();
   const r = await page.evaluate(() => ({
     bg: getComputedStyle(document.body).backgroundColor,
@@ -1354,10 +1354,22 @@ test('start: clean darkroom page, one amber button, nothing to tap under 44 px',
     small: [...document.querySelectorAll('button')].filter((b) => b.offsetParent && (b.offsetWidth < 44 || b.offsetHeight < 44)).map((b) => b.id || b.textContent),
     overflow: document.documentElement.scrollWidth > window.innerWidth,
   }));
-  eq(r.bg, 'rgb(11, 11, 11)', 'stage colour');
+  eq(r.bg, 'rgb(242, 242, 244)', 'floor colour (light)');
   eq([r.screen, r.pick, r.allow, r.status], ['start', ['Pick a folder', true], true, 'no folder yet'], 'start screen');
   eq(r.small, [], 'tap targets under 44 px');
   eq(r.overflow, false, 'no sideways scroll at phone width');
+  assert(page.errors.length === 0, page.errors.join('; '));
+  await ctx.close();
+});
+
+test('dark mode follows the phone: dark floor, the same purple strip and orange button, the tray still neutral', async () => {
+  const { ctx, page } = await newApp({ colorScheme: 'dark' });
+  const r = await page.evaluate(() => {
+    const cs = (q) => getComputedStyle(document.querySelector(q));
+    return { bg: getComputedStyle(document.body).backgroundColor, strip: cs('.strip').backgroundColor, pick: cs('#btn-pick').backgroundColor,
+      tray: getComputedStyle(document.documentElement).getPropertyValue('--tray').trim() };
+  });
+  eq(r, { bg: 'rgb(22, 20, 27)', strip: 'rgb(75, 29, 143)', pick: 'rgb(242, 107, 29)', tray: '#3A3A3A' }, 'dark tokens');
   assert(page.errors.length === 0, page.errors.join('; '));
   await ctx.close();
 });
@@ -1693,6 +1705,7 @@ test('copy: every copy lands in its folder byte-identical, originals untouched, 
   eq([d['Already there'], d.Stayed, d['You changed'], d.Log], ['0', '4 in other, not copied', '1 of 13', 'filter-logs/' + logs[0]], 'done rows');
   assert(/^[\d.]+ s per photo, [\d.]+ s per video, closer look for 9 of 16 looks$/.test(d.Recognition), 'recognition row: ' + d.Recognition);
   eq(await text(page, '#done-title'), 'Done', 'title');
+  eq([await page.evaluate(() => document.querySelector('#done-stamp').hidden), await text(page, '#done-stamp-word'), await text(page, '#done-stamp-line')], [false, 'Copied', 'checked 9'], 'the stamp: every copy checked');
   await page.click('#btn-details');
   await page.waitForSelector('#notice:not([hidden])');
   const clip = await page.evaluate(async () => (await navigator.clipboard.readText()).replace(/\r\n/g, '\n'));
@@ -1835,6 +1848,7 @@ test('a bad copy stops the run: nothing after it is copied, the original is unto
   await sort(page);
   await run(page, '#btn-copy');
   eq(await text(page, '#done-title'), 'Stopped', 'title');
+  eq(await page.evaluate(() => document.querySelector('#done-stamp').hidden), true, 'no stamp on a stopped run');
   eq(await text(page, '#done-note'), 'Stopped at PXL_20261029_100900000.jpg (compare): SHA-256 differs. The original is untouched. The faulty copy is in the folder beside it; nothing was deleted.', 'note');
   const after = await camTree(page);
   eq(onlyRoot(after), onlyRoot(before), 'camera folder as before');
@@ -1974,6 +1988,7 @@ test('review: a move puts each file in its folder byte-identical and deletes the
   // Undo puts everything back as it was.
   await undoTwice(page, '#btn-undo');
   eq(await text(page, '#done-title'), 'Undone', 'undone');
+  eq([await page.evaluate(() => document.querySelector('#done-stamp').hidden), await text(page, '#done-stamp-word')], [false, 'Returned'], 'undo stamped returned');
   const undone = await camTree(page);
   eq(onlyRoot(undone), onlyRoot(before), 'the camera folder exactly as before');
   eq(sortedFiles(undone), {}, 'the folders are empty again');
@@ -2538,7 +2553,7 @@ test('offline: the service worker caches the app, MediaPipe and the four models'
   await ctx.setOffline(true);
   await page.reload(); await ready(page);
   const r = await page.evaluate(async () => {
-    const font = await document.fonts.load('600 14px "Barlow Semi Condensed"');
+    const font = await document.fonts.load('600 14px "Public Sans"');
     return { title: document.title, font: font.length,
       models: await Promise.all(['efficientnet_lite0', 'blaze_face_short_range', 'efficientdet_lite0', 'mobilenet_v3_large'].map(async (m) => !!(await caches.match('vendor/mediapipe/' + m + '.tflite')))) };
   });
